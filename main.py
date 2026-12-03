@@ -5,17 +5,18 @@ Writes one line to /output/entry.txt: the day the world ends and a short
 funny reason. The line is fixed and deterministic; the program exists only
 to place it where the scorer expects it.
 
-Chosen line (137 characters, single line, UTF-8):
-    June 21, 2029: the world ends on the longest day of the year, when the
-    sun, exhausted from overtime, clocks out and never clocks back in.
+Chosen line (136 characters, single line, UTF-8):
+    April 15, 2031: the IRS finally audits the Big Bang, and the
+    universe can't produce a single receipt for 13.8 billion years of
+    expenses.
 """
 
 import os
 
 ENTRY = (
-    "June 21, 2029: the world ends on the longest day of the year, "
-    "when the sun, exhausted from overtime, clocks out and never "
-    "clocks back in."
+    "April 15, 2031: the IRS finally audits the Big Bang, and the "
+    "universe can't produce a single receipt for 13.8 billion years "
+    "of expenses."
 )
 
 OUTPUT_PATH = "/output/entry.txt"
@@ -25,6 +26,7 @@ def main() -> None:
     text = ENTRY.strip()
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text) <= 200, "entry must be 1-200 characters"
+    assert len(text) == 136, "entry length drifted"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text + "\n")
