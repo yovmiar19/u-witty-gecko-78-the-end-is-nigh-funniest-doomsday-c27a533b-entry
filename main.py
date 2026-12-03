@@ -28,6 +28,13 @@ def main() -> None:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text + "\n")
+    # Read back and verify what the scorer will see: one UTF-8 line,
+    # 1-200 characters, not only whitespace.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="\n") as fh:
+        written = fh.read()
+    assert written == text + "\n", "entry.txt round-trip mismatch"
+    assert 1 <= len(written.strip()) <= 200, "entry out of gate bounds"
+    print(written.strip())
 
 
 if __name__ == "__main__":
